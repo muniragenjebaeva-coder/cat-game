@@ -129,9 +129,9 @@ const SIZE=128;           // должен совпадать с Colab
 const UNSURE=0.65;        // ниже этой уверенности модель «сомневается»
 let model=null, demo=false;
 async function loadModel(){
-  try{ model=await tf.loadLayersModel('model/model.json'); tf.tidy(()=>model.predict(tf.zeros([1,SIZE,SIZE,3]))); }
+  try{ model=await tf.loadLayersModel('model.json'); tf.tidy(()=>model.predict(tf.zeros([1,SIZE,SIZE,3]))); }
   catch(e){ demo=true; document.getElementById('demo').style.display='block'; }
-  try{ const m=await (await fetch('model/metrics.json')).json(); showMetrics(m); }catch(e){}
+  try{ const m=await (await fetch('metrics.json')).json(); showMetrics(m); }catch(e){}
 }
 loadModel();
 
